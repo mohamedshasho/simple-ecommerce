@@ -20,7 +20,7 @@ class AddProductPage extends StatelessWidget {
       listener: (context, state) {
         if (state.status == AddProductStatus.success) {
           CustomSnackBar.show(context, message: tr.add_product_success);
-          context.pop();
+          context.pop(true);
         } else if (state.status == AddProductStatus.error) {
           CustomSnackBar.show(
             context,

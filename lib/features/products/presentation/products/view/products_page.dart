@@ -13,13 +13,15 @@ class ProductsPage extends StatelessWidget {
   const ProductsPage({super.key});
 
   Future<void> _onAddProduct(BuildContext context) async {
-    await context.pushNamed(Routes.addProduct.name);
+    final isAdded = await context.pushNamed<bool?>(Routes.addProduct.name);
 
     if (!context.mounted) {
       return;
     }
 
-    context.read<ProductsCubit>().fetchData();
+    if (isAdded ?? false) {
+      context.read<ProductsCubit>().fetchData();
+    }
   }
 
   @override
